@@ -11,6 +11,6 @@ services:
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        value: http://localhost:5173
+        value: https://what-if-self.vercel.app,http://localhost:5173
       - key: AI_PROVIDER
         value: none
