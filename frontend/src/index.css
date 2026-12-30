@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#111827] dark:bg-[#070B14] dark:text-[#F8FAFC];
+  }
+
+  /* Custom refined range slider */
+  input[type='range'].sim-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: #CBD5E1;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .dark input[type='range'].sim-slider {
+    background: rgba(148, 163, 184, 0.22);
+  }
+
+  input[type='range'].sim-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    border: 2.5px solid #635BFF;
+    box-shadow: 0 0 0 2px rgba(99, 91, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.28);
+    cursor: grab;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .dark input[type='range'].sim-slider::-webkit-slider-thumb {
+    background: #0C1220;
+    border-color: #22D3EE;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+  }
+
+  input[type='range'].sim-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  input[type='range'].sim-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    border: 2.5px solid #635BFF;
+    cursor: grab;
+  }
+
+  .dark input[type='range'].sim-slider::-moz-range-thumb {
+    background: #0C1220;
+    border-color: #22D3EE;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-grid-bg {
+  background-image:
+    linear-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .lab-grid-bg {
+  background-image:
+    linear-gradient(rgba(124, 92, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.quantum-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #E2E8F0;
+}
+
+.dark .quantum-panel {
+  background: rgba(12, 18, 32, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.quantum-glow-edge {
+  box-shadow: 0 0 0 1px rgba(124, 92, 255, 0.35), 0 0 24px -10px rgba(34, 211, 238, 0.35);
+}
+
+@keyframes ripplePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(34, 211, 238, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+  }
+}
+
+.animate-ripple-pulse {
+  animation: ripplePulse 0.9s ease-out;
+}
+
+@keyframes softReveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-reveal {
+  animation: softReveal 0.22s ease-out;
+}
+
+/* Override React Flow controls subtly in dark mode */
+.dark .react-flow__controls button {
+  background-color: #0C1220;
+  border-color: rgba(148, 163, 184, 0.2);
+  fill: #E2E8F0;
+}
+
+.dark .react-flow__controls button:hover {
+  background-color: #1E293B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ripple-pulse,
+  .animate-soft-reveal {
+    animation: none !important;
+  }
+}
