@@ -10,10 +10,12 @@ It strictly separates natural-language parsing from calculation: **AI translates
 
 ## Tech Stack
 
-- **Frontend:** React 18, Vite, JavaScript, Tailwind CSS, React Router, Recharts, Lucide React
-- **Backend:** Python, FastAPI, Pydantic, NumPy
+- **Frontend:** React 18, Vite, JavaScript, Tailwind CSS, React Router, Recharts, React Flow (`@xyflow/react`), Framer Motion, Lucide React
+- **Backend:** Python, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic, NumPy, SciPy, NetworkX, Argon2 + JWT
 - **Database:** PostgreSQL-ready SQLAlchemy ORM (`JSONB` on PostgreSQL, portable `JSON` on local SQLite fallback)
+- **Caching & Jobs:** Redis caching + Celery worker configuration (with local in-memory TTL cache and `ThreadPoolExecutor` fallback)
 - **AI Integration:** Modular provider adapter (`Demo Parser Mode` by default; optional `openai` or `gemini` via server-side environment variables)
+- **Testing & Deploy:** Pytest (`21` passing unit/math/integration tests), Dockerfile, Docker Compose, Vercel (`frontend/vercel.json`), Render (`render.yaml`)
 
 ---
 
